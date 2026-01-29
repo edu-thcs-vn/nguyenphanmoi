@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Học Tập: Nguyên Phân - Sinh Học 9</title>
+    <style>
+        :root {
+            --primary-blue: #003366; /* Xanh đậm */
+            --accent-yellow: #FFD700; /* Vàng tươi */
+            --accent-pink: #C71585; /* Hồng đậm */
+            --bg-color: #FFF8E1; /* Màu nền vàng nhạt */
+            --white: #ffffff;
+            --success: #28a745;
+            --error: #dc3545;
+            --text-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: transparent;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--primary-blue);
+            color: var(--accent-yellow);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            border-bottom: 5px solid var(--accent-pink);
+        }
+
+        header h1 {
+            margin: 0;
+            text-transform: uppercase;
+            font-size: 1.8rem;
+        }
+
+        header h2 {
+            margin: 5px 0 15px 0;
+            font-weight: normal;
+            color: white;
+        }
+
+        .student-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .input-group input {
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+            width: 200px;
+        }
+
+        /* CARD STYLES */
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--primary-blue);
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 10px;
+        }
+
+        .section-title {
+            background-color: var(--accent-pink);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* DRAG AND DROP STYLES */
+        .draggable-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            min-height: 50px;
+        }
+
+        .draggable {
+            background-color: var(--accent-yellow);
+            color: var(--primary-blue);
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: move;
+            font-weight: bold;
+            border: 1px solid #aaa;
+            user-select: none;
+        }
+
+        .dropzone {
+            display: inline-block;
+            min-width: 100px;
+            min-height: 30px;
+            border: 2px dashed var(--primary-blue);
+            background-color: #eef;
+            vertical-align: middle;
+            margin: 0 5px;
+            border-radius: 5px;
+            text-align: center;
+            padding-top: 2px;
+        }
+
+        .sort-zone {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            min-height: 50px;
+            padding: 10px;
+            border: 2px dashed #999;
+            border-radius: 5px;
+            align-items: center;
+        }
+
+        /* MATCHING STYLES */
+        .match-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .match-row select {
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid var(--primary-blue);
+            max-width: 60%;
+        }
+
+        /* MULTIPLE CHOICE */
+        .mcq-option {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        .mcq-option:hover {
+            background-color: #f9f9f9;
+        }
+        .mcq-option input {
+            margin-right: 10px;
+        }
+
+        /* TRUE FALSE */
+        .tf-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .tf-table th, .tf-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .tf-table th {
+            background-color: var(--primary-blue);
+            color: white;
+            text-align: center;
+        }
+        .tf-center {
+            text-align: center !important;
+        }
+
+        /* TEXTAREA */
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        /* FOOTER & BUTTONS */
+        .footer-controls {
+            text-align: center;
+            margin-top: 30px;
+            padding-bottom: 50px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.1s, box-shadow 0.1s;
+            margin: 0 10px;
+            text-transform: uppercase;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-pink);
+            color: white;
+            box-shadow: 0 4px 0 #8b0f5d;
+        }
+
+        .btn-submit:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .btn-reset {
+            background-color: #6c757d;
+            color: white;
+            box-shadow: 0 4px 0 #495057;
+        }
+        
+        .btn-reset:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        /* RESULTS */
+        #result-area {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: white;
+            border: 3px solid var(--accent-pink);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .score-display {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        .feedback-text {
+            font-size: 1.2rem;
+            color: var(--accent-pink);
+            margin-top: 10px;
+        }
+
+        /* FEEDBACK STATES */
+        .card.correct {
+            border-left: 8px solid var(--success);
+            background-color: #f0fff4;
+        }
+        .card.incorrect {
+            border-left: 8px solid var(--error);
+            background-color: #fff5f5;
+        }
+
+        .answer-key {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #ffeeba;
+            border: 1px solid #ffdf7e;
+            border-radius: 5px;
+            color: #856404;
+            font-size: 0.9rem;
+        }
+        .show-key .answer-key {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .match-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .match-row select {
+                width: 100%;
+                margin-top: 5px;
+                max-width: 100%;
+            }
+            .draggable-container, .sort-zone {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Phiếu Học Tập Tương Tác</h1>
+            <h2>Sinh Học 9 - Bài: Nguyên Phân</h2>
+            <div class="student-info">
+                <div class="input-group">
+                    <input type="text" id="studentName" placeholder="Họ và tên học sinh">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="studentClass" placeholder="Lớp (Ví dụ: 9A1)">
+                </div>
+            </div>
+        </header>
+
+        <form id="quizForm">
+            <!-- PHẦN A: KÉO THẢ -->
+            <div class="section-title">PHẦN A: ĐIỀN KHUYẾT & SẮP XẾP (2 điểm)</div>
+            
+            <!-- Câu A1 -->
+            <div class="card" id="card-a1">
+                <div class="card-header">Câu A1: Điền từ thích hợp vào chỗ trống</div>
+                <div class="draggable-container" id="source-a1">
+                    <span class="draggable" draggable="true" id="word1">nhân thực</span>
+                    <span class="draggable" draggable="true" id="word2">đồng đều</span>
+                    <span class="draggable" draggable="true" id="word3">nhân sơ</span> <!-- Nhiễu -->
+                </div>
+                <p style="line-height: 1.8;">
+                    Nguyên phân là hình thức phân chia của tế bào <span class="dropzone" data-accept="word1"></span>, trong đó vật chất di truyền được phân chia <span class="dropzone" data-accept="word2"></span> cho các tế bào con.
+                </p>
+                <div class="answer-key">Đáp án đúng: (1) nhân thực ; (2) đồng đều</div>
+            </div>
+
+            <!-- Câu A2 -->
+            <div class="card" id="card-a2">
+                <div class="card-header">Câu A2: Sắp xếp thứ tự các kì nguyên phân (Kéo các ô bên dưới thả vào khung)</div>
+                <div class="draggable-container" id="source-a2">
+                    <span class="draggable" draggable="true" id="k3">Kì sau</span>
+                    <span class="draggable" draggable="true" id="k1">Kì đầu</span>
+                    <span class="draggable" draggable="true" id="k4">Kì cuối</span>
+                    <span class="draggable" draggable="true" id="k2">Kì giữa</span>
+                </div>
+                <div class="sort-zone" id="target-a2">
+                    <!-- Drop here -->
+                </div>
+                <div class="answer-key">Đáp án đúng: Kì đầu -> Kì giữa -> Kì sau -> Kì cuối</div>
+            </div>
+
+            <!-- PHẦN B: NỐI -->
+            <div class="section-title" style="background-color: #20c997;">PHẦN B: NỐI CỘT (4 điểm)</div>
+
+            <!-- Câu B1 -->
+            <div class="card" id="card-b1">
+                <div class="card-header">Câu B1: Nối các kì với đặc điểm tương ứng</div>
+                <div class="match-row">
+                    <span>1. Kì đầu</span>
+                    <select class="b1-select" data-correct="b">
+                        <option value="">-- Chọn đặc điểm --</option>
+                        <option value="a">a. NST xếp thành một hàng ở mặt phẳng xích đạo</option>
+                        <option value="b">b. NST co ngắn, thoi phân bào hình thành</option>
+                        <option value="c">c. Các NST tách nhau và di chuyển về hai cực</option>
+                        <option value="d">d. Nhân mới được hình thành, tế bào chuẩn bị phân chia</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span>2. Kì giữa</span>
+                    <select class="b1-select" data-correct="a">
+                        <option value="">-- Chọn đặc điểm --</option>
+                        <option value="a">a. NST xếp thành một hàng ở mặt phẳng xích đạo</option>
+                        <option value="b">b. NST co ngắn, thoi phân bào hình thành</option>
+                        <option value="c">c. Các NST tách nhau và di chuyển về hai cực</option>
+                        <option value="d">d. Nhân mới được hình thành, tế bào chuẩn bị phân chia</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span>3. Kì sau</span>
+                    <select class="b1-select" data-correct="c">
+                        <option value="">-- Chọn đặc điểm --</option>
+                        <option value="a">a. NST xếp thành một hàng ở mặt phẳng xích đạo</option>
+                        <option value="b">b. NST co ngắn, thoi phân bào hình thành</option>
+                        <option value="c">c. Các NST tách nhau và di chuyển về hai cực</option>
+                        <option value="d">d. Nhân mới được hình thành, tế bào chuẩn bị phân chia</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span>4. Kì cuối</span>
+                    <select class="b1-select" data-correct="d">
+                        <option value="">-- Chọn đặc điểm --</option>
+                        <option value="a">a. NST xếp thành một hàng ở mặt phẳng xích đạo</option>
+                        <option value="b">b. NST co ngắn, thoi phân bào hình thành</option>
+                        <option value="c">c. Các NST tách nhau và di chuyển về hai cực</option>
+                        <option value="d">d. Nhân mới được hình thành, tế bào chuẩn bị phân chia</option>
+                    </select>
+                </div>
+                <div class="answer-key">Đáp án đúng: 1-b, 2-a, 3-c, 4-d</div>
+            </div>
+
+            <!-- Câu B2 -->
+            <div class="card" id="card-b2">
+                <div class="card-header">Câu B2: Nối ý nghĩa nguyên phân với nội dung</div>
+                <div class="match-row">
+                    <span>1. Giữ ổn định bộ NST của loài</span>
+                    <select class="b2-select" data-correct="B">
+                        <option value="">-- Chọn nội dung --</option>
+                        <option value="A">A. Giúp cơ thể sinh trưởng và phát triển</option>
+                        <option value="B">B. Cơ sở của sinh sản vô tính</option>
+                        <option value="C">C. Tái tạo mô, cơ quan</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span>2. Tăng số lượng tế bào</span>
+                    <select class="b2-select" data-correct="A">
+                        <option value="">-- Chọn nội dung --</option>
+                        <option value="A">A. Giúp cơ thể sinh trưởng và phát triển</option>
+                        <option value="B">B. Cơ sở của sinh sản vô tính</option>
+                        <option value="C">C. Tái tạo mô, cơ quan</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span>3. Thay thế tế bào già, tổn thương</span>
+                    <select class="b2-select" data-correct="C">
+                        <option value="">-- Chọn nội dung --</option>
+                        <option value="A">A. Giúp cơ thể sinh trưởng và phát triển</option>
+                        <option value="B">B. Cơ sở của sinh sản vô tính</option>
+                        <option value="C">C. Tái tạo mô, cơ quan</option>
+                    </select>
+                </div>
+                <div class="answer-key">Đáp án đúng: 1-B, 2-A, 3-C</div>
+            </div>
+
+            <!-- PHẦN C: TRẮC NGHIỆM -->
+            <div class="section-title" style="background-color: #fd7e14;">PHẦN C: TRẮC NGHIỆM (3 điểm)</div>
+
+            <div class="card" id="card-c1">
+                <div class="card-header">Câu C1: Nguyên phân diễn ra chủ yếu ở loại tế bào nào?</div>
+                <label class="mcq-option"><input type="radio" name="c1" value="A"> A. Tế bào sinh dục chín</label>
+                <label class="mcq-option"><input type="radio" name="c1" value="B"> B. Tế bào nhân sơ</label>
+                <label class="mcq-option"><input type="radio" name="c1" value="C"> C. Tế bào sinh dưỡng</label>
+                <label class="mcq-option"><input type="radio" name="c1" value="D"> D. Tế bào giao tử</label>
+                <div class="answer-key">Đáp án đúng: C</div>
+            </div>
+
+            <div class="card" id="card-c2">
+                <div class="card-header">Câu C2: Kết quả của quá trình nguyên phân là:</div>
+                <label class="mcq-option"><input type="radio" name="c2" value="A"> A. Tạo ra 4 tế bào con</label>
+                <label class="mcq-option"><input type="radio" name="c2" value="B"> B. Tạo ra 2 tế bào con giống hệt tế bào mẹ</label>
+                <label class="mcq-option"><input type="radio" name="c2" value="C"> C. Làm giảm số lượng nhiễm sắc thể</label>
+                <label class="mcq-option"><input type="radio" name="c2" value="D"> D. Chỉ xảy ra ở sinh vật đơn bào</label>
+                <div class="answer-key">Đáp án đúng: B</div>
+            </div>
+
+            <div class="card" id="card-c3">
+                <div class="card-header">Câu C3: Trong nguyên phân, nhiễm sắc thể nhân đôi ở giai đoạn nào?</div>
+                <label class="mcq-option"><input type="radio" name="c3" value="A"> A. Kì đầu</label>
+                <label class="mcq-option"><input type="radio" name="c3" value="B"> B. Kì giữa</label>
+                <label class="mcq-option"><input type="radio" name="c3" value="C"> C. Kì trung gian</label>
+                <label class="mcq-option"><input type="radio" name="c3" value="D"> D. Kì sau</label>
+                <div class="answer-key">Đáp án đúng: C</div>
+            </div>
+
+            <!-- PHẦN D: ĐÚNG SAI -->
+            <div class="section-title" style="background-color: #6610f2;">PHẦN D: ĐÚNG / SAI (1 điểm)</div>
+            <div class="card" id="card-d1">
+                <div class="card-header">Câu D1: Chọn Đúng hoặc Sai cho các phát biểu sau</div>
+                <table class="tf-table">
+                    <thead>
+                        <tr>
+                            <th>Phát biểu</th>
+                            <th>Đúng</th>
+                            <th>Sai</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. Nguyên phân chỉ diễn ra ở động vật.</td>
+                            <td class="tf-center"><input type="radio" name="d1_1" value="true"></td>
+                            <td class="tf-center"><input type="radio" name="d1_1" value="false"></td>
+                        </tr>
+                        <tr>
+                            <td>2. Các tế bào con tạo ra từ nguyên phân có bộ NST giống nhau.</td>
+                            <td class="tf-center"><input type="radio" name="d1_2" value="true"></td>
+                            <td class="tf-center"><input type="radio" name="d1_2" value="false"></td>
+                        </tr>
+                        <tr>
+                            <td>3. Nguyên phân giúp cơ thể sinh trưởng và phát triển.</td>
+                            <td class="tf-center"><input type="radio" name="d1_3" value="true"></td>
+                            <td class="tf-center"><input type="radio" name="d1_3" value="false"></td>
+                        </tr>
+                        <tr>
+                            <td>4. Nguyên phân làm giảm số lượng NST trong tế bào con.</td>
+                            <td class="tf-center"><input type="radio" name="d1_4" value="true"></td>
+                            <td class="tf-center"><input type="radio" name="d1_4" value="false"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="answer-key">Đáp án đúng: 1-Sai, 2-Đúng, 3-Đúng, 4-Sai</div>
+            </div>
+
+            <!-- PHẦN E: TÌNH HUỐNG -->
+            <div class="section-title" style="background-color: #d63384;">PHẦN E: TÌNH HUỐNG (1 điểm)</div>
+            <div class="card" id="card-e1">
+                <div class="card-header">Câu E1: Tự luận</div>
+                <p><i>“Một bạn học sinh cho rằng: ‘Khi bị đứt tay, vết thương có thể lành lại là do các tế bào tự lớn lên.’ Em hãy giải thích vì sao vết thương có thể lành lại, liên hệ đến quá trình nguyên phân.”</i></p>
+                <textarea id="essay-answer" rows="4" placeholder="Nhập câu trả lời của em tại đây..."></textarea>
+                <div class="answer-key">
+                    <strong>Gợi ý đáp án:</strong><br>
+                    - Các tế bào ở vùng bị thương <b>nguyên phân</b> tạo tế bào mới.<br>
+                    - Tế bào mới <b>thay thế</b> tế bào bị tổn thương.<br>
+                    - Giúp <b>tái tạo</b> mô, làm lành vết thương.
+                </div>
+            </div>
+        </form>
+
+        <div class="footer-controls">
+            <button type="button" class="btn btn-submit" onclick="gradeQuiz()">CHẤM ĐIỂM</button>
+            <button type="button" class="btn btn-reset" onclick="resetQuiz()">LÀM LẠI</button>
+            
+            <div id="result-area">
+                <div>KẾT QUẢ CỦA BẠN</div>
+                <div class="score-display"><span id="score-val">0</span>/10</div>
+                <div id="correct-count">Số câu đúng: 0</div>
+                <div class="feedback-text" id="feedback-msg"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* DRAG AND DROP LOGIC */
+        const draggables = document.querySelectorAll('.draggable');
+        const dropzones = document.querySelectorAll('.dropzone');
+        const sortZone = document.getElementById('target-a2');
+        const sortSource = document.getElementById('source-a2');
+
+        draggables.forEach(draggable => {
+            draggable.addEventListener('dragstart', () => {
+                draggable.classList.add('dragging');
+            });
+
+            draggable.addEventListener('dragend', () => {
+                draggable.classList.remove('dragging');
+            });
+        });
+
+        // Logic cho A1 (Điền khuyết)
+        dropzones.forEach(zone => {
+            zone.addEventListener('dragover', e => {
+                e.preventDefault();
+                zone.style.backgroundColor = '#d1ecf1';
+            });
+
+            zone.addEventListener('dragleave', () => {
+                zone.style.backgroundColor = '#eef';
+            });
+
+            zone.addEventListener('drop', e => {
+                e.preventDefault();
+                zone.style.backgroundColor = '#eef';
+                const draggable = document.querySelector('.dragging');
+                if (draggable && zone.childNodes.length === 0) {
+                    zone.appendChild(draggable);
+                } else if (draggable && zone.childNodes.length > 0) {
+                    // Swap logic if needed, or just return to source
+                    const existing = zone.firstChild;
+                    document.getElementById('source-a1').appendChild(existing);
+                    zone.appendChild(draggable);
+                }
+            });
+            
+            // Allow clicking to return to source
+            zone.addEventListener('click', (e) => {
+                if(zone.firstChild) {
+                   document.getElementById('source-a1').appendChild(zone.firstChild);
+                }
+            });
+        });
+        
+        // Return to source A1 if dropped back
+        document.getElementById('source-a1').addEventListener('dragover', e => e.preventDefault());
+        document.getElementById('source-a1').addEventListener('drop', e => {
+            e.preventDefault();
+            const draggable = document.querySelector('.dragging');
+            if(draggable && (draggable.id.startsWith('word'))) {
+                document.getElementById('source-a1').appendChild(draggable);
+            }
+        });
+
+        // Logic cho A2 (Sắp xếp)
+        sortZone.addEventListener('dragover', e => {
+            e.preventDefault();
+            const afterElement = getDragAfterElement(sortZone, e.clientY);
+            const draggable = document.querySelector('.dragging');
+            if (draggable && draggable.id.startsWith('k')) {
+                if (afterElement == null) {
+                    sortZone.appendChild(draggable);
+                } else {
+                    sortZone.insertBefore(draggable, afterElement);
+                }
+            }
+        });
+
+        // Allow return to source A2
+        sortSource.addEventListener('dragover', e => e.preventDefault());
+        sortSource.addEventListener('drop', e => {
+            e.preventDefault();
+            const draggable = document.querySelector('.dragging');
+            if (draggable && draggable.id.startsWith('k')) {
+                sortSource.appendChild(draggable);
+            }
+        });
+
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.draggable:not(.dragging)')];
+
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+
+        /* GRADING LOGIC */
+        function gradeQuiz() {
+            // Validate Info
+            const name = document.getElementById('studentName').value.trim();
+            const cls = document.getElementById('studentClass').value.trim();
+            
+            if (!name || !cls) {
+                alert("Vui lòng nhập Họ tên và Lớp trước khi chấm điểm!");
+                return;
+            }
+
+            let totalScore = 0;
+            let correctCount = 0; // Number of fully correct questions
+
+            // Reset UI states
+            document.querySelectorAll('.card').forEach(c => {
+                c.classList.remove('correct', 'incorrect', 'show-key');
+            });
+
+            /* === A1: 1 Điểm === */
+            // Đáp án: (1)=word1 (nhân thực) ; (2)=word2 (đồng đều)
+            const a1z1 = document.querySelectorAll('.dropzone')[0];
+            const a1z2 = document.querySelectorAll('.dropzone')[1];
+            let a1Correct = false;
+            
+            if (a1z1.firstChild && a1z1.firstChild.id === 'word1' &&
+                a1z2.firstChild && a1z2.firstChild.id === 'word2') {
+                totalScore += 1;
+                a1Correct = true;
+                correctCount++;
+                document.getElementById('card-a1').classList.add('correct');
+            } else {
+                document.getElementById('card-a1').classList.add('incorrect', 'show-key');
+            }
+
+            /* === A2: 1 Điểm === */
+            // Order: k1 (đầu) -> k2 (giữa) -> k3 (sau) -> k4 (cuối)
+            const a2Container = document.getElementById('target-a2');
+            const a2Children = a2Container.querySelectorAll('.draggable');
+            let a2Correct = false;
+            
+            if (a2Children.length === 4) {
+                if (a2Children[0].id === 'k1' && a2Children[1].id === 'k2' && 
+                    a2Children[2].id === 'k3' && a2Children[3].id === 'k4') {
+                    totalScore += 1;
+                    a2Correct = true;
+                    correctCount++;
+                    document.getElementById('card-a2').classList.add('correct');
+                } else {
+                    document.getElementById('card-a2').classList.add('incorrect', 'show-key');
+                }
+            } else {
+                document.getElementById('card-a2').classList.add('incorrect', 'show-key');
+            }
+
+            /* === B1: 2 Điểm (0.5 điểm mỗi cặp đúng) === */
+            const b1Selects = document.querySelectorAll('.b1-select');
+            let b1Score = 0;
+            b1Selects.forEach(sel => {
+                if (sel.value === sel.dataset.correct) b1Score += 0.5;
+            });
+            totalScore += b1Score;
+            if (b1Score === 2) {
+                correctCount++;
+                document.getElementById('card-b1').classList.add('correct');
+            } else {
+                document.getElementById('card-b1').classList.add('incorrect', 'show-key');
+            }
+
+            /* === B2: 2 Điểm (Quy đổi tương đương) === */
+            // Có 3 câu, tổng 2 điểm. 
+            // Logic: Nếu đúng 3 câu = 2đ. Đúng 2 câu = 1.33đ. Đúng 1 câu = 0.66đ.
+            const b2Selects = document.querySelectorAll('.b2-select');
+            let b2Corrects = 0;
+            b2Selects.forEach(sel => {
+                if (sel.value === sel.dataset.correct) b2Corrects++;
+            });
+            let b2Score = 0;
+            if(b2Corrects === 3) b2Score = 2;
+            else if(b2Corrects === 2) b2Score = 1.3;
+            else if(b2Corrects === 1) b2Score = 0.7;
+
+            totalScore += b2Score;
+            if (b2Corrects === 3) {
+                correctCount++;
+                document.getElementById('card-b2').classList.add('correct');
+            } else {
+                document.getElementById('card-b2').classList.add('incorrect', 'show-key');
+            }
+
+            /* === C: 3 Điểm (1đ/câu) === */
+            // C1 -> C
+            const c1 = document.querySelector('input[name="c1"]:checked');
+            if (c1 && c1.value === 'C') {
+                totalScore += 1;
+                correctCount++;
+                document.getElementById('card-c1').classList.add('correct');
+            } else {
+                document.getElementById('card-c1').classList.add('incorrect', 'show-key');
+            }
+
+            // C2 -> B
+            const c2 = document.querySelector('input[name="c2"]:checked');
+            if (c2 && c2.value === 'B') {
+                totalScore += 1;
+                correctCount++;
+                document.getElementById('card-c2').classList.add('correct');
+            } else {
+                document.getElementById('card-c2').classList.add('incorrect', 'show-key');
+            }
+
+            // C3 -> C
+            const c3 = document.querySelector('input[name="c3"]:checked');
+            if (c3 && c3.value === 'C') {
+                totalScore += 1;
+                correctCount++;
+                document.getElementById('card-c3').classList.add('correct');
+            } else {
+                document.getElementById('card-c3').classList.add('incorrect', 'show-key');
+            }
+
+            /* === D: 1 Điểm (Đúng cả 4 ý) === */
+            // Đáp án: Sai - Đúng - Đúng - Sai
+            const d1_1 = document.querySelector('input[name="d1_1"]:checked');
+            const d1_2 = document.querySelector('input[name="d1_2"]:checked');
+            const d1_3 = document.querySelector('input[name="d1_3"]:checked');
+            const d1_4 = document.querySelector('input[name="d1_4"]:checked');
+            
+            let dCorrect = false;
+            if (d1_1 && d1_1.value === 'false' &&
+                d1_2 && d1_2.value === 'true' &&
+                d1_3 && d1_3.value === 'true' &&
+                d1_4 && d1_4.value === 'false') {
+                totalScore += 1;
+                dCorrect = true;
+                correctCount++;
+                document.getElementById('card-d1').classList.add('correct');
+            } else {
+                document.getElementById('card-d1').classList.add('incorrect', 'show-key');
+            }
+
+            /* === E: 1 Điểm (Từ khóa) === */
+            const essay = document.getElementById('essay-answer').value.toLowerCase();
+            const keywords = ["nguyên phân", "tế bào mới", "thay thế", "tái tạo"];
+            let hitCount = 0;
+            keywords.forEach(kw => {
+                if (essay.includes(kw)) hitCount++;
+            });
+
+            // Yêu cầu 2/3 ý (ở đây check 2 từ khóa trở lên là đạt)
+            if (hitCount >= 2) {
+                totalScore += 1;
+                correctCount++;
+                document.getElementById('card-e1').classList.add('correct');
+            } else {
+                document.getElementById('card-e1').classList.add('incorrect', 'show-key');
+            }
+
+            // Display Results
+            totalScore = Math.round(totalScore * 10) / 10; // Round to 1 decimal
+            if (totalScore > 10) totalScore = 10;
+
+            const resultArea = document.getElementById('result-area');
+            const scoreVal = document.getElementById('score-val');
+            const fbMsg = document.getElementById('feedback-msg');
+            const correctCountDiv = document.getElementById('correct-count');
+
+            scoreVal.innerText = totalScore;
+            correctCountDiv.innerText = `Số phần trả lời đúng trọn vẹn: ${correctCount}`;
+            resultArea.style.display = 'block';
+
+            if (totalScore >= 9) fbMsg.innerText = "Xuất sắc! Em nắm bài rất vững.";
+            else if (totalScore >= 7) fbMsg.innerText = "Tốt! Em đã hiểu bài, hãy cố gắng thêm chút nữa.";
+            else if (totalScore >= 5) fbMsg.innerText = "Cần luyện thêm! Em hãy xem lại các câu sai nhé.";
+            else fbMsg.innerText = "Xem lại bài nhé! Hãy ôn lại kiến thức SGK.";
+            
+            // Scroll to bottom
+            resultArea.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            if(confirm("Bạn có chắc chắn muốn làm lại từ đầu?")) {
+                document.getElementById('quizForm').reset();
+                document.getElementById('result-area').style.display = 'none';
+                
+                // Reset Classes
+                document.querySelectorAll('.card').forEach(c => {
+                    c.classList.remove('correct', 'incorrect', 'show-key');
+                });
+
+                // Reset Drag Drop A1
+                const sourceA1 = document.getElementById('source-a1');
+                ['word1', 'word2', 'word3'].forEach(id => {
+                    const el = document.getElementById(id);
+                    sourceA1.appendChild(el);
+                });
+                
+                // Reset Drag Drop A2
+                const sourceA2 = document.getElementById('source-a2');
+                const sortZone = document.getElementById('target-a2');
+                // Move all children back to source randomly or fixed? Fixed for simplicity.
+                ['k3', 'k1', 'k4', 'k2'].forEach(id => { // Original messy order
+                    const el = document.getElementById(id);
+                    sourceA2.appendChild(el);
+                });
+
+                window.scrollTo(0, 0);
+            }
+        }
+    </script>
+</body>
+</html>
